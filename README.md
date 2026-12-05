@@ -102,11 +102,13 @@ npm run dist:mac    # package for macOS (dmg)
 
 Packaging commands must be run on (or cross-configured for) the target platform. Output goes to `release/`.
 
-Windows builds are already produced in this checkout:
+The latest release is [v1.0.2](https://github.com/muhammodnader-design/nexus-tools/releases/tag/v1.0.2):
 
-- `release/NEXUS Tools Setup 1.0.0.exe` – installer
-- `release/NEXUS Tools 1.0.0.exe` – portable single-file app
-- `release/SHA256SUMS.txt` – checksums for the published artifacts
+- `NEXUS.Tools.Setup.1.0.2.exe` – Windows installer
+- `NEXUS.Tools.1.0.2.exe` – portable Windows app
+- `NEXUS.Tools-1.0.2.AppImage` / `nexus-tools_1.0.2_amd64.deb` – Linux
+- `NEXUS.Tools-1.0.2-arm64.dmg` – macOS (Apple Silicon)
+- `SHA256SUMS.txt` – checksums for the published assets
 
 See [docs/RELEASING.md](docs/RELEASING.md) for the release checklist and [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
 
