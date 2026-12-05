@@ -172,6 +172,7 @@ docs/            Architecture, installation, troubleshooting and releasing
 - [SECURITY.md](SECURITY.md) – security model and private vulnerability reporting.
 - [CHANGELOG.md](CHANGELOG.md) – release history.
 - [docs/RELEASING.md](docs/RELEASING.md) – versioning and release checklist.
+- [docs/ROADMAP.md](docs/ROADMAP.md) – priorities and the planned automation engine.
 
 ## License
 

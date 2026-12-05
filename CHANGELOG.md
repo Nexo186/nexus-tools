@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-05
+
+Follow-up release so the published tag has a green CI run of its own.
+No application behaviour changed; installers are built from the same source.
+
+### Fixed
+
+- Linux CI: install the Electron binary explicitly and configure the SUID
+  sandbox helper before running the Electron smoke test.
+- The PDF text-extraction test no longer assumes the built-in extractor when
+  `pdftotext` is present on the runner.
+
+### Changed
+
+- Documentation records the green Windows/Linux/macOS CI matrix.
+- Added a roadmap and release notes for this version.
+
 ## [1.0.0] - 2026-12-05
 
 First release.

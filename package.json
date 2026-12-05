@@ -1,7 +1,7 @@
 {
   "name": "nexus-tools",
   "productName": "NEXUS Tools",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A local-first, cross-platform toolbox for files, PDFs, images, text and developer utilities.",
   "main": "src/main/main.js",
   "author": "NEXUS Tools contributors",
