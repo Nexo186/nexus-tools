@@ -139,7 +139,7 @@ Examples:
 
 `npm run test:smoke` launches Electron, renders every page, opens search, toggles theme, formats JSON, transforms text, and exercises PDF inspection through the preload IPC bridge.
 
-A GitHub Actions matrix (`.github/workflows/test.yml`) is included for Windows, Linux and macOS. The development environment used for this release was Windows; Linux and macOS are supported by the code and CI configuration but were not manually verified here.
+The GitHub Actions test matrix (`.github/workflows/test.yml`) runs the full suite plus the Electron smoke test on Windows, Linux and macOS; all three are green on `main`. The Windows installers were built and verified locally. Linux and macOS installers are produced from the same tag by the Release workflow.
 
 ## Known limitations
 
