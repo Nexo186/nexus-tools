@@ -22,6 +22,21 @@ Additional architecture support:
 - Conversion logic lives in a separate engine module with a capability registry.
 - All automated test fixtures are synthetic. See [test-data/README.md](test-data/README.md).
 
+## How this was built
+
+NEXUS Tools was built with heavy AI assistance: an agentic coding assistant
+generated and iterated on most of the code, under human direction and review.
+The maintainer chose the scope, tools, design and priorities, and validated the
+result.
+
+That is exactly why the project invests in what a human reviewer would otherwise
+provide: synthetic test fixtures, 100+ automated tests, cross-platform CI, an
+Electron smoke test, dependency verification and reproducible releases.
+
+Treat it as you would any young codebase: read the code before trusting it with
+a sensitive workflow, and report anything that looks wrong. AI-assisted
+contributions are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Privacy and file safety
 
 - No cloud processing, accounts, telemetry or online conversion.

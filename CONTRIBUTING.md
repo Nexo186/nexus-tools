@@ -77,6 +77,16 @@ Please read [SECURITY.md](SECURITY.md) before changing IPC, preload,
 filesystem or path-handling code. Do not open a public issue for a
 vulnerability; use the private reporting channel described there.
 
+## AI-assisted contributions
+
+This project itself was built with heavy AI assistance. AI-assisted pull
+requests are welcome, but you are responsible for what you submit:
+
+- say so in the pull request description (which tool, and what you verified);
+- make sure tests cover the behaviour, not just the happy path;
+- do not submit unreviewed generated code for security-sensitive areas
+  (IPC, preload, path handling) without explaining your review.
+
 ## Licensing
 
 By contributing you agree that your contributions are licensed under the
