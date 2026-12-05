@@ -28,10 +28,10 @@
     "fixtures": "node scripts/generate-fixtures.js",
     "check-deps": "node scripts/check-dependencies.js",
     "postinstall": "node scripts/check-dependencies.js --soft",
-    "dist": "electron-builder",
-    "dist:win": "electron-builder --win",
-    "dist:linux": "electron-builder --linux",
-    "dist:mac": "electron-builder --mac"
+    "dist": "electron-builder --publish never",
+    "dist:win": "electron-builder --win --publish never",
+    "dist:linux": "electron-builder --linux --publish never",
+    "dist:mac": "electron-builder --mac --publish never"
   },
   "dependencies": {
     "docx": "9.16.2",
@@ -80,7 +80,8 @@
         "AppImage",
         "deb"
       ],
-      "category": "Utility"
+      "category": "Utility",
+      "maintainer": "NEXUS Tools contributors <muhammodnader-design@users.noreply.github.com>"
     },
     "mac": {
       "target": [

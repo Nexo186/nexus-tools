@@ -18,6 +18,10 @@ No application behaviour changed; installers are built from the same source.
   sandbox helper before running the Electron smoke test.
 - The PDF text-extraction test no longer assumes the built-in extractor when
   `pdftotext` is present on the runner.
+- Packaging: local and CI builds no longer attempt implicit publishing
+  (`--publish never`); releases are published explicitly by the Release
+  workflow.
+- Linux `.deb` packaging declares a maintainer address.
 
 ### Changed
 
