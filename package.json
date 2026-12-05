@@ -1,0 +1,96 @@
+{
+  "name": "nexus-tools",
+  "productName": "NEXUS Tools",
+  "version": "1.0.0",
+  "description": "A local-first, cross-platform toolbox for files, PDFs, images, text and developer utilities.",
+  "main": "src/main/main.js",
+  "author": "NEXUS Tools contributors",
+  "license": "MIT",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/muhammodnader-design/nexus-tools.git"
+  },
+  "homepage": "https://github.com/muhammodnader-design/nexus-tools#readme",
+  "bugs": {
+    "url": "https://github.com/muhammodnader-design/nexus-tools/issues"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "lint": "node scripts/lint.js",
+    "test": "node scripts/generate-fixtures.js && node --test --test-concurrency=1 tests/*.test.js",
+    "test:smoke": "node scripts/smoke-test.js",
+    "verify": "npm run check-deps && npm run lint && npm test && npm run test:smoke",
+    "fixtures": "node scripts/generate-fixtures.js",
+    "check-deps": "node scripts/check-dependencies.js",
+    "postinstall": "node scripts/check-dependencies.js --soft",
+    "dist": "electron-builder",
+    "dist:win": "electron-builder --win",
+    "dist:linux": "electron-builder --linux",
+    "dist:mac": "electron-builder --mac"
+  },
+  "dependencies": {
+    "docx": "9.16.2",
+    "fast-xml-parser": "5.12.1",
+    "html-to-text": "10.0.1",
+    "jszip": "3.10.2",
+    "mammoth": "1.13.0",
+    "markdown-it": "15.0.3",
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "4.10.38",
+    "pdfkit": "0.17.1",
+    "sharp": "0.35.6",
+    "turndown": "7.2.5",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "electron": "45.6.1",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.nexustools.app",
+    "productName": "NEXUS Tools",
+    "asar": true,
+    "asarUnpack": [
+      "node_modules/sharp/**",
+      "node_modules/@img/**"
+    ],
+    "files": [
+      "src/**/*",
+      "package.json",
+      "!test-data/**",
+      "!tests/**",
+      "!docs/**"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Utility"
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.utilities"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}

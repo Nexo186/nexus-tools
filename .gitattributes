@@ -1,0 +1,12 @@
+* text=auto eol=lf
+
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.sh text eol=lf
+
+*.ttf binary
+*.png binary
+*.ico binary
+*.exe binary
+*.dmg binary
+*.AppImage binary

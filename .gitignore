@@ -1,0 +1,8 @@
+node_modules/
+release/
+dist/
+test-data/generated/
+*.log
+.DS_Store
+Thumbs.db
+.nexus-tmp/
