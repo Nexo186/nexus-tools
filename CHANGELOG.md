@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-05
+
+### Fixed
+
+- **Portable build could not start its UI.** The IPC sender check compared the
+  renderer `file://` URL against a prefix built from `__dirname`. The portable
+  app runs from a temporary directory whose path uses the Windows short user
+  name (for example `MUHAMM~1`), so the strings differed and every IPC request
+  was rejected with "This request did not come from the NEXUS Tools window".
+  The check now verifies the exact WebContents and main frame instead of a
+  path string, and requires a local `file:` URL.
+
+### Changed
+
+- Release checksums mirror GitHub's asset names (spaces replaced by dots).
+
 ## [1.0.1] - 2026-12-05
 
 Follow-up release so the published tag has a green CI run of its own.

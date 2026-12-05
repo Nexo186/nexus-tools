@@ -2,7 +2,6 @@
 
 const path = require('node:path');
 const fsp = require('node:fs').promises;
-const { pathToFileURL } = require('node:url');
 const { ipcMain, dialog, shell, app } = require('electron');
 const { z } = require('zod');
 const { NexusError, toUserError } = require('../utils/errors');
@@ -50,18 +49,42 @@ function createJobRegistry() {
 
 function registerIpcHandlers({ settings, authorizer, getWindow, undoDir }) {
   const jobs = createJobRegistry();
-  const rendererOrigin = pathToFileURL(path.join(__dirname, '..', '..', 'renderer') + path.sep).href;
+
+  /**
+   * Trust only the main frame of the application's own window, and only when
+   * it is showing a local file URL.
+   *
+   * Do not compare the URL against a prefix built from __dirname: the portable
+   * build runs from a temp path that may use Windows short names (MUHAMM~1),
+   * so identical locations can have different string forms. WebContents
+   * identity is exact and does not depend on path spelling.
+   */
+  function assertTrustedSender(event) {
+    const window = getWindow();
+    const frame = event.senderFrame;
+    const trusted =
+      Boolean(window) &&
+      !window.isDestroyed() &&
+      event.sender === window.webContents &&
+      Boolean(frame) &&
+      frame === event.sender.mainFrame;
+    let protocol = null;
+    if (trusted) {
+      try {
+        protocol = new URL(frame.url).protocol;
+      } catch {
+        protocol = null;
+      }
+    }
+    if (!trusted || protocol !== 'file:') {
+      throw new NexusError('UNTRUSTED_SENDER', 'This request did not come from the NEXUS Tools window.');
+    }
+  }
 
   function handle(channel, schema, fn) {
     ipcMain.handle(channel, async (event, payload) => {
       try {
-        if (
-          !event.senderFrame ||
-          event.senderFrame !== event.sender.mainFrame ||
-          !String(event.senderFrame.url || '').startsWith(rendererOrigin)
-        ) {
-          throw new NexusError('UNTRUSTED_SENDER', 'This request did not come from the NEXUS Tools window.');
-        }
+        assertTrustedSender(event);
         const parsed = schema.safeParse(payload ?? {});
         if (!parsed.success) {
           const issue = parsed.error.issues[0];
