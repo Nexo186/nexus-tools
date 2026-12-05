@@ -111,7 +111,8 @@ test('invalid page selections fail without creating output', { timeout: 60000 },
 test('text extraction returns selectable PDF text', { timeout: 60000 }, async () => {
   const result = await extractText(SAMPLE);
   assert.match(result.text, /PDF fixture - page 1/);
-  assert.equal(result.engine, 'builtin');
+  // pdftotext is used when installed; the built-in extractor is the fallback.
+  assert.ok(['builtin', 'pdftotext'].includes(result.engine), `unexpected engine: ${result.engine}`);
 });
 
 test('existing PDF outputs are renamed unless overwrite is explicit', { timeout: 60000 }, async (t) => {
