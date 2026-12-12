@@ -7,3 +7,4 @@ test-data/generated/
 .DS_Store
 Thumbs.db
 .nexus-tmp/
+tauri-prototype/src-tauri/gen/
