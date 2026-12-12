@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>NEXUS Tools - Tauri prototype</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark">N</span>
+        <span class="brand-text">NEXUS<span>Tools</span></span>
+      </div>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-section">Workspace</div>
+        <button class="nav-link active" type="button" data-page="home"><span class="nav-icon">⌂</span>Home</button>
+        <button class="nav-link" type="button" data-page="text"><span class="nav-icon">T</span>Text Toolkit</button>
+        <button class="nav-link" type="button" data-page="json"><span class="nav-icon">{ }</span>JSON Studio</button>
+        <div class="nav-section">Application</div>
+        <button class="nav-link" type="button" data-page="about"><span class="nav-icon">i</span>About</button>
+      </nav>
+      <div class="sidebar-footer"><span class="status-dot"></span>Local &amp; offline</div>
+    </aside>
+
+    <div class="main-column">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">NEXUS / TAURI</div>
+          <h1 id="page-title">Home</h1>
+        </div>
+        <span class="hint">Rust · Tauri 2 · WebView2</span>
+      </header>
+
+      <main class="view">
+        <section class="page" id="page-home">
+          <div class="hero">
+            <div class="hero-kicker">Local-first utility suite</div>
+            <h2>A dependable toolbox, now with a native webview shell.</h2>
+            <p>This is the Tauri prototype: the NEXUS interface running in a Rust-hosted WebView2 window. The Electron application remains the shipped product until every tool is ported and verified.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" type="button" data-page="text">Open Text Toolkit</button>
+              <button class="btn" type="button" data-page="json">Open JSON Studio</button>
+            </div>
+          </div>
+          <div class="grid-3">
+            <article class="tool-card"><div class="tool-icon">T</div><h3>Text Toolkit</h3><p>Edit, count, transform and sort text. Ported in this prototype.</p></article>
+            <article class="tool-card"><div class="tool-icon">{ }</div><h3>JSON Studio</h3><p>Format, minify and validate JSON with exact error locations. Ported in this prototype.</p></article>
+            <article class="tool-card"><div class="tool-icon">◫</div><h3>Office &amp; file tools</h3><p>Documents, spreadsheets, slides, PDF, images and the converter remain in the Electron build for now.</p></article>
+          </div>
+        </section>
+
+        <section class="page" id="page-text" hidden>
+          <div class="card">
+            <div class="card-head">
+              <div><h2>Text Toolkit</h2><p>Edit text, then transform it. Everything runs locally.</p></div>
+              <div class="btn-group">
+                <button class="btn btn-sm" type="button" id="text-open">Open…</button>
+                <button class="btn btn-sm" type="button" id="text-save">Save…</button>
+              </div>
+            </div>
+            <textarea id="text-input" class="textarea" spellcheck="false" placeholder="Paste or type text here…" aria-label="Text input"></textarea>
+            <div class="stats" id="text-stats"></div>
+            <div class="btn-group">
+              <button class="btn" type="button" data-transform="upper">UPPERCASE</button>
+              <button class="btn" type="button" data-transform="lower">lowercase</button>
+              <button class="btn" type="button" data-transform="title">Title Case</button>
+              <button class="btn" type="button" data-transform="cleanup">Clean up</button>
+              <button class="btn" type="button" data-transform="dedupe">Remove duplicate lines</button>
+              <button class="btn" type="button" data-transform="sort">Sort lines</button>
+              <button class="btn btn-ghost" type="button" id="text-sample">Load sample</button>
+              <button class="btn btn-ghost" type="button" id="text-clear">Clear</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><div><h2>Output</h2><p>The transformed text.</p></div><button class="btn btn-sm" type="button" id="text-copy">Copy</button></div>
+            <pre class="output" id="text-output">Output appears here.</pre>
+          </div>
+        </section>
+
+        <section class="page" id="page-json" hidden>
+          <div class="card">
+            <div class="card-head">
+              <div><h2>JSON Studio</h2><p>Format, minify and validate. Nothing is uploaded.</p></div>
+              <div class="btn-group">
+                <button class="btn btn-sm" type="button" id="json-open">Open…</button>
+                <button class="btn btn-sm" type="button" id="json-save">Save…</button>
+              </div>
+            </div>
+            <textarea id="json-input" class="textarea code" spellcheck="false" placeholder='{"hello": "world"}' aria-label="JSON input"></textarea>
+            <div class="btn-group">
+              <button class="btn" type="button" data-json="format">Format</button>
+              <button class="btn" type="button" data-json="minify">Minify</button>
+              <button class="btn" type="button" data-json="validate">Validate</button>
+              <button class="btn btn-ghost" type="button" id="json-clear">Clear</button>
+            </div>
+            <div class="alert error" id="json-error" hidden></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><div><h2>Output</h2><p id="json-status">No operation yet.</p></div><button class="btn btn-sm" type="button" id="json-copy">Copy</button></div>
+            <pre class="output code" id="json-output">Formatted JSON appears here.</pre>
+          </div>
+        </section>
+
+        <section class="page" id="page-about" hidden>
+          <div class="card">
+            <h2>About this prototype</h2>
+            <p class="muted">A Tauri 2 shell around the NEXUS interface. The Rust backend exposes three commands: pick a file, read it, and save it. The UI is plain HTML/CSS/JS - the same technology as the shipped Electron app, minus Electron.</p>
+          </div>
+          <div class="grid-3">
+            <article class="tool-card"><h3>What works</h3><p>Text Toolkit, JSON Studio, native file dialogs, local clipboard.</p></article>
+            <article class="tool-card"><h3>What is not ported</h3><p>Office, PDF, images, converter, renamer, settings and recent files.</p></article>
+            <article class="tool-card"><h3>Privacy</h3><p>No network code, no accounts, no telemetry. Files stay on disk.</p></article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

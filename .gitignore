@@ -1,6 +1,7 @@
 node_modules/
 release/
 dist/
+tauri-prototype/src-tauri/target/
 test-data/generated/
 *.log
 .DS_Store
